@@ -125,6 +125,10 @@ Execute the join command followed by the parameters given by the master node on 
 
 `microk8s join IP_address_of_master_node:25000/random_string1/random_string2`
 
+You can confirm whether the connection was successful using the get nodes keyword.
 
+`microk8s kubectl get nodes`
+
+With that, your Kubernetes cluster is fully operational, and you’re free to tinker with containers to your heart’s content inside the Dashboard. While a full-fledged K8s cluster may seem rather overkill for a simple self-hosting workstation, it’s a great way to manage the finer aspects of your [containers](https://www.xda-developers.com/raspberry-pi-projects-you-can-run-in-docker/). Plus, it can grant some invaluable hands-on experience that will come in handy on your DevOps and sysadmin journey.
 
 
