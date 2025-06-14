@@ -1,4 +1,4 @@
-# Installing k8 on RPi 4
+# Installing microk8 on RPi 5
 
 Running MicroK8s on some ARM hardware may run into difficulties because cgroups
 (required!) are not enabled by default. This can be remedied on the Rasberry Pi
