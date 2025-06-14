@@ -1,1 +1,61 @@
 # Installing k8 on RPi 4
+
+Running MicroK8s on some ARM hardware may run into difficulties because cgroups
+(required!) are not enabled by default. This can be remedied on the Rasberry Pi
+by editing the boot parameters:
+
+`sudo vi /boot/firmware/cmdline.txt`
+
+Note: In some Raspberry Pi Linux distributions the boot parameters are in /boot/firmware/nobtcmd.txt.
+
+And adding the following:
+
+`cgroup_enable=memory cgroup_memory=1`
+
+## Kernel modules
+For Ubuntu 21.10+ it is necessary to install extra kernel modules:
+`sudo apt install linux-modules-extra-raspi`
+
+##Installation
+Installation is then via the snap as usual:
+
+`
+sudo apt install snapd -y
+sudo snap install microk8s --classic --channel=1.30
+`
+
+
+Then restart MicroK8s:
+`sudo microk8s stop; sudo microk8s start`
+
+Grant full access to the MicroK8s package to your normal user with the usermod command.
+`sudo usermod -a -G microk8s $USER`
+
+Run the mkdir command to create a new directory for your MicroK8s packages and use chmod to let your main user access this directory.
+
+`mkdir -p ~/.kube
+chmod 0700 ~/.kube
+`
+
+Use the su command to refresh the permissions.
+`su - $USER`
+
+## Deploying the MicroK8s Dashboard
+While you can manage your Kubernetes server with just terminal commands, MicroK8s supports a dashboard extension to help you access your containers inside a convenient web UI. To set it up,
+`microk8s start`
+
+Run the following command to enable the MicroK8s dashboard.
+`microk8s enable dashboard`
+
+Use the proxy argument to make the dashboard accessible.
+`microk8s dashboard-proxy`
+
+Open your favourite browser and type the IP address of your Raspberry Pi followed by a colon (:) and the port number 10443. Use the auto-generated Token from the terminal to gain access to the dashboard.
+
+
+
+
+
+
+
+
