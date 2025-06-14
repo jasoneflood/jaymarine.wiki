@@ -95,5 +95,18 @@ Open a terminal and navigate to the directory you created in the previous step.
 
 Use the `docker compose up` command to start the application.
 
+# Createing a Jay Marine Image
+
+This Dockerfile contains instructions for building an image based on the openjdk:17 image from [Docker Hub](https://hub.docker.com/). When you run a container from this image, Docker copies the contents of your project's output directory to the /tmp directory in the container (in this case, the output directory contains the main class HelloWorld.class). Then Docker sets the current working directory to /tmp and runs java HelloWorld. As a result, you should see Hello, World! printed to the container log.
+
+`
+FROM openjdk
+ADD . /dir
+WORKDIR /dir
+COPY ./test-1.0.1.jar /dir/test-1.0.1.jar
+ENTRYPOINT ["java", "-jar", "/dir/test-1.0.1.jar"]
+`
+
+
 
 
