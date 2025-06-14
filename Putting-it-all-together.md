@@ -106,3 +106,77 @@ docker run -d --name my_stack \
   pg-jdk21-app
 
 `
+# Windows Alternative
+
+
+#docker-entrypoint.ps1
+#
+#NOTES
+#Assumes a Windows‑based Postgres install at
+#C:\Program Files\PostgreSQL\16\
+#Assumes your DB files are in C:\postgres\data  (change $PgData if not)
+#Expects your JAR at C:\app\app.jar
+#Run with `powershell -File docker-entrypoint.ps1`
+###############################################################################
+
+param (
+    [string]$PgData  = "C:\postgres\data",
+    [int]   $AppPort = 3200
+)
+
+$ErrorActionPreference = "Stop"
+
+function Wait-ForPostgres {
+    Write-Host "⏳ Waiting for PostgreSQL to accept connections ..."
+    while ($true) {
+        & "C:\Program Files\PostgreSQL\16\bin\pg_isready.exe" `
+            -h localhost -p 5432 -U postgres *> $null
+        if ($LASTEXITCODE -eq 0) { break }
+        Start-Sleep -Seconds 1
+    }
+    Write-Host "✅ PostgreSQL is up."
+}
+
+# 1) Start PostgreSQL
+
+Write-Host "📡 Starting PostgreSQL ..."
+Start-Process -FilePath "C:\Program Files\PostgreSQL\16\bin\pg_ctl.exe" `
+              -ArgumentList @("start", "-D", $PgData, "-w") `
+              -NoNewWindow -Wait
+
+# 2) Wait for readiness
+
+Wait-ForPostgres
+
+# 3) Launch your Spring/Quarkus/Micronaut/etc. JAR
+Write-Host "🚀 Launching JVM application on port $AppPort"
+# Use `Start-Process` without `-Wait` so PowerShell exits *into* the Java proc
+# and the container shuts down cleanly on `docker stop`
+Start-Process -FilePath "java" `
+              -ArgumentList @("-jar", "C:\app\app.jar", "--server.port=$AppPort") `
+              -NoNewWindow
+
+
+
+# How to wire it into a Windows‑based Dockerfile
+
+#escape=`
+FROM mcr.microsoft.com/windows/servercore:ltsc2022
+
+#-- install Java 21 (Temurin MSI) and PostgreSQL 16 any way you like --
+#(Chocolatey or direct MSI silent installs both work)
+
+#Copy the app and the entry‑point
+COPY app.jar              C:\app\app.jar
+COPY docker-entrypoint.ps1 C:\docker-entrypoint.ps1
+
+#Persist only the DB files
+VOLUME ["C:\\postgres\\data"]
+
+EXPOSE 5432
+EXPOSE 3200
+
+ENTRYPOINT ["powershell","-NoLogo","-NonInteractive","-File","C:\\docker-entrypoint.ps1"]
+
+
+
