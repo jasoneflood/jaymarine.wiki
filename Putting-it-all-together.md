@@ -137,18 +137,18 @@ function Wait-ForPostgres {
     Write-Host "✅ PostgreSQL is up."
 }
 
-# 1) Start PostgreSQL
+#1) Start PostgreSQL
 
 Write-Host "📡 Starting PostgreSQL ..."
 Start-Process -FilePath "C:\Program Files\PostgreSQL\16\bin\pg_ctl.exe" `
               -ArgumentList @("start", "-D", $PgData, "-w") `
               -NoNewWindow -Wait
 
-# 2) Wait for readiness
+#2) Wait for readiness
 
 Wait-ForPostgres
 
-# 3) Launch your Spring/Quarkus/Micronaut/etc. JAR
+#3) Launch your Spring/Quarkus/Micronaut/etc. JAR
 Write-Host "🚀 Launching JVM application on port $AppPort"
 # Use `Start-Process` without `-Wait` so PowerShell exits *into* the Java proc
 # and the container shuts down cleanly on `docker stop`
@@ -158,7 +158,7 @@ Start-Process -FilePath "java" `
 
 
 
-# How to wire it into a Windows‑based Dockerfile
+#How to wire it into a Windows‑based Dockerfile
 
 #escape=`
 FROM mcr.microsoft.com/windows/servercore:ltsc2022
