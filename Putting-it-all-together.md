@@ -1,7 +1,7 @@
 # Docker Build File
 `
 #######################################################################
-#  Base image 
+#Base image 
 #######################################################################
 FROM ubuntu:22.04
 
@@ -13,7 +13,7 @@ ENV PGDATA=/var/lib/postgresql/data
 ENV APP_PORT=3200            # <‑‑ JAR listens here; change if you like
 
 #######################################################################
-# Operating‑system packages, PostgreSQL repo, Temurin repo 
+#Operating‑system packages, PostgreSQL repo, Temurin repo 
 #######################################################################
 RUN set -eux; \
     apt-get update && \
@@ -44,7 +44,7 @@ RUN set -eux; \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
 #######################################################################
-# Move the default cluster under /var/lib/postgresql/data 
+#Move the default cluster under /var/lib/postgresql/data 
 #######################################################################
 RUN set -eux; \
     mkdir -p "$PGDATA" /var/run/postgresql; \
@@ -57,19 +57,19 @@ RUN set -eux; \
     chown -R postgres:postgres "$PGDATA"
 
 #######################################################################
-# Copy your JAR (assumed to be named app.jar in build context) 
+#Copy your JAR (assumed to be named app.jar in build context) 
 #######################################################################
 COPY app.jar /opt/app/app.jar
 RUN chown -R postgres:postgres /opt/app
 
 #######################################################################
-# Entrypoint script: start PG, wait, then run the JAR 
+#Entrypoint script: start PG, wait, then run the JAR 
 #######################################################################
 COPY --chown=postgres:postgres docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 #######################################################################
-# Declare only the DB files as a persistent volume 
+#Declare only the DB files as a persistent volume 
 #######################################################################
 VOLUME ["/var/lib/postgresql/data"]
 
@@ -81,13 +81,13 @@ ENTRYPOINT ["/usr/bin/tini","--","docker-entrypoint.sh"]
 
 `
 
-# Docker Entry Point File (place beside docker file)
+#Docker Entry Point File (place beside docker file)
 `
 #!/usr/bin/env bash
 set -euo pipefail
 
 # ───────────────────────────────────
-# 1) Start PostgreSQL in background
+#1) Start PostgreSQL in background
 # ───────────────────────────────────
 /usr/lib/postgresql/16/bin/postgres \
   -D "$PGDATA" \
@@ -95,7 +95,7 @@ set -euo pipefail
 pg_pid=$!
 
 # ───────────────────────────────────
-# 2) Wait until PG is ready
+#2) Wait until PG is ready
 # ───────────────────────────────────
 echo "⏳ Waiting for PostgreSQL to accept connections ..."
 until pg_isready -h localhost -p 5432 -U postgres >/dev/null 2>&1; do
@@ -104,7 +104,7 @@ done
 echo "✅ PostgreSQL is up."
 
 # ───────────────────────────────────
-# 3) Run the JAR in the foreground
+#3) Run the JAR in the foreground
 #    (tini will reap the background PG)
 # ───────────────────────────────────
 echo "🚀 Launching JVM application on port ${APP_PORT}"
@@ -113,10 +113,10 @@ exec java -jar /opt/app/app.jar --server.port="${APP_PORT}"
 
 # Build and Run
 `
-# Build (make sure app.jar is in the same directory)
+#Build (make sure app.jar is in the same directory)
 docker build -t pg-jdk21-app .
 
-# Run – map ports and a host folder for database persistence
+#Run – map ports and a host folder for database persistence
 docker run -d --name my_stack \
   -e POSTGRES_PASSWORD=secret \
   -v $(pwd)/pgdata:/var/lib/postgresql/data \
