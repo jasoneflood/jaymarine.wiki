@@ -1,8 +1,8 @@
 # Docker Build File
 
-From a Base image \
+From a Base image 
 
-FROM ubuntu:22.04 \
+FROM ubuntu:22.04 
 
 ENV DEBIAN_FRONTEND=noninteractive \
 ENV JAVA_HOME=/usr/lib/jvm/temurin-21-jdk \
