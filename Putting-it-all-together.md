@@ -12,7 +12,7 @@ ENV PATH="$JAVA_HOME/bin:$PATH"\
 ENV PG_VERSION=16\
 ENV PGDATA=/var/lib/postgresql/data\
 ENV APP_PORT=3200\            
-
+`
 Operating‑system packages, PostgreSQL repo, Temurin repo \
 `
 RUN set -eux; 
