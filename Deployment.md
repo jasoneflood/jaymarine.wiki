@@ -52,6 +52,28 @@ Use the proxy argument to make the dashboard accessible.
 
 Open your favourite browser and type the IP address of your Raspberry Pi followed by a colon (:) and the port number 10443. Use the auto-generated Token from the terminal to gain access to the dashboard.
 
+## Configuring Docker for the Kubernetes environment
+With the Docker Hub possessing a plethora of container images, you can set up the Docker package to grab images for the Raspberry Pi Kubernetes cluster.
+
+Launch a Duplicate Session to execute the rest of the commands.
+
+Download the docker.io package from the apt repository.
+
+`sudo apt install docker.io -y`
+
+Since you’re working inside a new terminal instance, run the usermod to grant your user access to the Docker packages before using su to refresh the permissions.
+
+`sudo usermod -aG docker ${USER}
+su - ${USER}
+`
+
+
+
+
+
+
+
+
 
 
 
