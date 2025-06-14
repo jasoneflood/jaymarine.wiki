@@ -4,14 +4,14 @@
 
 From a Base image 
 `
-FROM ubuntu:22.04
+FROM ubuntu:22.04 &nbsp;
 
-ENV DEBIAN_FRONTEND=noninteractive
-ENV JAVA_HOME=/usr/lib/jvm/temurin-21-jdk
-ENV PATH="$JAVA_HOME/bin:$PATH"
-ENV PG_VERSION=16
-ENV PGDATA=/var/lib/postgresql/data
-ENV APP_PORT=3200
+ENV DEBIAN_FRONTEND=noninteractive &nbsp;
+ENV JAVA_HOME=/usr/lib/jvm/temurin-21-jdk &nbsp;
+ENV PATH="$JAVA_HOME/bin:$PATH" &nbsp;
+ENV PG_VERSION=16 &nbsp;
+ENV PGDATA=/var/lib/postgresql/data&nbsp;
+ENV APP_PORT=3200&nbsp;
 `
 Operating‑system packages, PostgreSQL repo, Temurin repo \
 `
