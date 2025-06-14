@@ -110,11 +110,20 @@ You can execute the get pods command to check the status of your containers.
 
 
 
+## Creating a cluster for Kubernetes
 
+So far, you’ve only set up Kubernetes on your Raspberry Pi and have yet to build a cluster for the container orchestration platform. If you’re planning to use the current SBC as the master node, you’ll need to repeat the entire procedure on every other Raspberry Pi board. Once you’ve set everything up, here’s how you can add the other SBCs as extra nodes for your Kubernetes environment:
 
+Switch to your master Raspberry Pi node and run this command:
+`microk8s add-node`
 
+(Optional) For a high-availability cluster, you can enable the ha-cluster extension before adding the other nodes:
 
+`microk8s enable ha-cluster`
 
+Execute the join command followed by the parameters given by the master node on each SBC:
+
+`microk8s join IP_address_of_master_node:25000/random_string1/random_string2`
 
 
 
