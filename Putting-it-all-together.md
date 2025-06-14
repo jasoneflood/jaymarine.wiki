@@ -1,8 +1,10 @@
 # Docker Build File
 `
 test
+
+# Base image 
+
 `
-#Base image 
 FROM ubuntu:22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
