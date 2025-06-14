@@ -67,8 +67,46 @@ Since you’re working inside a new terminal instance, run the usermod to grant 
 su - ${USER}
 `
 
+Grab your favorite jaymarine container images using the docker pull command:
 
+`docker pull image_name`
 
+Enable the MicroK8s registry with this command:
+
+`microk8s enable registry:size=20Gi`
+
+Next, you’ll have to enable insecure registries inside the daemon.json config file.
+
+`sudo nano /etc/docker/daemon.json`
+
+Add the following code into the file before tapping Ctrl+X, Y, and Enter to save the changes.
+
+`
+{
+"insecure-registries" : ["localhost:32000"]
+}
+`
+Restart Docker to apply the changes.
+
+`sudo systemctl restart docker`
+
+Tag the Docker image and push it to the MicroK8s registry.
+
+`docker tag image_name localhost:32000/image_name
+docker push localhost:32000/image_name
+`
+
+If the push command fails, you try enabling the registry once again using this command:
+
+`microk8s enable registry`
+
+Deploy a container for the Docker image using the create deployment command:
+
+`microk8s kubectl create deployment container_name --image=image_name`
+
+You can execute the get pods command to check the status of your containers.
+
+`microk8s kubectl get pods`
 
 
 
