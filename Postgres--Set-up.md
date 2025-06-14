@@ -1,4 +1,4 @@
-##Setting up the JayMarine DB
+## Setting up the JayMarine DB
 
 Start by pulling the latest official PostgreSQL image from Docker Hub:
 `docker pull postgres
