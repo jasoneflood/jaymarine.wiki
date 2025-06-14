@@ -1,7 +1,7 @@
 # Docker Build File
 
 From a Base image 
-
+`FROM ubuntu:22.04 `
 `FROM ubuntu:22.04 
 
 ENV DEBIAN_FRONTEND=noninteractive \
